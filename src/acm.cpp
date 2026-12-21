@@ -1,4 +1,5 @@
 #include <numeric>
+#include <algorithm>
 
 #include "acm.hpp"
 
@@ -7,10 +8,11 @@ std::vector<Match> acm( std::vector<Match>& schedule,
                         int number_teams,
                         randutils::mt19937_rng& rng )
 {
-	int pivot = rng.pick( teams ); // choose a random pivot team
-	// int pivot = 0;
+	int pivot_index = rng.pick( {0, ( number_teams / 2 ) - 1, number_teams / 2, number_teams - 1} ); // choose a random pivot team
+
 	int match_number = 0;
 	bool upward = rng.pick( {true, false} );	
+	bool swap_two_rounds = number_teams >= 6;
 	
 	rng.shuffle( teams );
 
@@ -30,12 +32,12 @@ std::vector<Match> acm( std::vector<Match>& schedule,
 				schedule[match_number++].away = teams[t];
 			}
 		
-		// circular permutation, except the pivot.
+		// Circular permutation, except the pivot.
 		// Here, we rotate to the left, unlike the paper "A Constructive
 		// Method to Build Many Valid Initial Solutions for the Traveling
 		// Tournament Problem" where rotations were to the right, but it
 		// does not matter.
-		int current = (pivot + 1) % number_teams;
+		int current = (pivot_index + 1) % number_teams;
 		int next;
 		int tmp = teams[current];
 		for( int i = 0 ; i < number_teams - 2 ; ++i )
@@ -63,6 +65,25 @@ std::vector<Match> acm( std::vector<Match>& schedule,
 			schedule[match_number].home = teams[number_teams-1-t];
 			schedule[match_number++].away = teams[t];
 		}
+
+	if( swap_two_rounds )
+	{
+		int round_1 = rng.uniform( 0, 2 * ( number_teams - 1 ) - 1 );
+		int round_2 = rng.uniform( 0, 2 * ( number_teams - 1 ) - 1 );
+		while( round_1 == round_2 )
+			round_2 = rng.uniform( 0, 2 * ( number_teams - 1 ) - 1 );
+
+		std::vector<Match> tmp( number_teams / 2 );
+		std::copy_n( schedule.begin() + round_1 * ( number_teams / 2 ),
+		             number_teams / 2,
+		             tmp.begin() );
+		std::copy_n( schedule.begin() + round_2 * ( number_teams / 2 ),
+		             number_teams / 2,
+		             schedule.begin() + round_1 * ( number_teams / 2 ) );
+		std::copy_n( tmp.begin(),
+		             number_teams / 2,
+		             schedule.begin() + round_2 * ( number_teams / 2 ) );
+	}
 	
 	return schedule;
 }
