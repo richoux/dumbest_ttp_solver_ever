@@ -11,13 +11,13 @@ long evaluate( const std::vector<Match>& solution, int number_teams, const std::
 	for( const auto& sol: solution )
 	{
 		// home team returns home, if they were away
-		fitness += distances[ last_position[ sol.home() ] ][ sol.home() ];
-		last_position[ sol.home() ] = sol.home();
+		fitness += distances[ last_position[ sol.home ] ][ sol.home ];
+		last_position[ sol.home ] = sol.home;
 
 		// away team goes to home team's city
-		fitness += distances[ last_position[ sol.away() ] ][ sol.home() ];
+		fitness += distances[ last_position[ sol.away ] ][ sol.home ];
 		// away team remains at home team's city
-		last_position[ sol.away() ] = sol.home();
+		last_position[ sol.away ] = sol.home;
 	}
 
 	// Everybody returns home

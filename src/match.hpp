@@ -1,16 +1,14 @@
 #pragma once
 
-class Match
+struct Match
 {
-	int _home;
-	int _away;
+	int home;
+	int away;
 	
-public:
-	Match( int home, int away )
-		: _home(home),
-		  _away(away)
+	Match( int h, int a )
+		: home(h),
+		  away(a)
 	{ }
 
-	inline int home() const { return _home; }
-	inline int away() const { return _away; }
+	Match()	{ }
 };

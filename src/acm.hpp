@@ -5,4 +5,7 @@
 #include "match.hpp"
 #include "randutils.hpp"
 
-std::vector<Match> acm( int number_teams, randutils::mt19937_rng& rng );
+std::vector<Match> acm( std::vector<Match>& schedule,
+                        std::vector<int>& teams,
+                        int number_teams,
+                        randutils::mt19937_rng& rng );

@@ -31,7 +31,7 @@ int main( int argc, char **argv )
 		return EXIT_FAILURE;
 	}
 
-	double TIMEOUT = 60000; // 1m = 60000ms	
+	double TIMEOUT = 1000; //60000; // 1m = 60000ms	
 	std::chrono::duration<double,std::milli> elapsed_time( 0 );
 	std::chrono::time_point<std::chrono::steady_clock> start( std::chrono::steady_clock::now() );
 	
@@ -66,17 +66,20 @@ int main( int argc, char **argv )
 	if( argc == 4 )
 		rng.seed( std::stoi( argv[3] ) );
 
+	std::vector<Match> solution( number_teams * ( number_teams - 1 ) );
+	std::vector<int> teams( number_teams );
+	std::iota( teams.begin(), teams.end(), 0 ); // start team numbers by 0
+	
 	do
 	{	
 		/*
 		 * Draw a random solution using the Alternating Circle Method
 		 */
-		auto solution = acm( number_teams, rng );
+		acm( solution, teams, number_teams, rng );
 
 		/*
 		 * Count the occurence of generated solutions
 		 */
-
 		if( should_count == 1 )
 		{
 			auto stream = solution_stream( solution, number_teams );

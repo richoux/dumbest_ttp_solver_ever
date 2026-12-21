@@ -4,6 +4,6 @@ std::stringstream solution_stream( const std::vector<Match>& solution, int numbe
 {
 	std::stringstream stream;
 	for( const auto& sol: solution )
-		stream << sol.home() << "-" << sol.away() << "_";
+		stream << sol.home << "-" << sol.away << "_";
 	return stream;
 }
